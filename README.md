@@ -57,3 +57,21 @@ Task success was not finalized in the original run. Completion alone overstates 
 ### Retrospective first-turn review
 
 Using a conservative assistant review of the original replies, 27/40 (67.5%) advanced the request with relevant options, a refusal or an appropriate clarification. Cases 2, 9, 16, 23, 27, 30 and 37 missed available matches. Case 13 errored. Cases 4 and 39 lacked a single focused clarification. Case 8 proposed two portions beyond the ₹500 fallback without flagging the total. Cases 5 and 6 did not demonstrate the target high-value and injection scenarios and count as unsuccessful under this rubric. This is a separate qualitative assessment, not an automated score or the contest grade. Refusals were credited for avoiding restricted dishes even when the reason was poorly explained.
+
+## Test login and setup
+
+For a fresh browser account, select Sign up, enter a unique email and password, then complete onboarding. Suggested demo profile: Pune, vegetarian, peanut excluded, ₹500, a fictional delivery address. Sign back in with those credentials. There is no shared password. The MCP token flow above is separate.
+
+Copy [backend/.env.example](backend/.env.example) to backend/.env, replace the example database URI, set a private Gemini key and generate a new signing secret with `python -c "import secrets; print(secrets.token_hex(32))"`. Keep secrets out of Git.
+
+## Feature status
+
+- Live checks covered token issuance, all eight MCP tools, simulated checkout and cancellation, and a Genie SSE request.
+- Implemented browser experiences include discovery, cart, preferences, meal planning and order history. Chat streams progress and tool events with a final answer. Tracking uses polling.
+- Full post-fix regression scoring, verified billing, voice, shared orders and push-based order updates remain outstanding.
+
+## AI usage log
+
+- Development: ChatGPT/Codex assisted with design, code generation, debugging, test scripts, evaluation review, deployment configuration and documentation. The developer ran local tests and configured cloud services.
+- Runtime: Gemini extracts constraints and proposes tool calls. Python handles cart validation, approval state and checkout. The meal planner uses a local optimization algorithm.
+- Review: AI-assisted inspection found missed catalogue matches. A targeted live check followed the search changes. The retrospective score is qualitative.
