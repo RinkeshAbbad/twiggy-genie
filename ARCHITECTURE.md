@@ -15,3 +15,30 @@ Preview locks the user, validates the cart and invalidates previous previews. A 
 ## Operations
 
 Order status is derived on read at 10, 20, 45 and 90 seconds. Cancellation is possible during PLACED and ACCEPTED. The UI polls orders. The simulation clock is independent of catalogue ETA. Conversation state is process-local and resets on restart. Use one worker. Production startup creates missing tables and upserts the supplied catalogue. Existing tables require migrations for schema changes. Use a dedicated database. Restrict public demo traffic and monitor model quota.
+
+## Request flow
+
+```mermaid
+flowchart TD
+  Web[React] -->|REST| Commerce[FastAPI commerce routes]
+  Web -->|POST and SSE| Genie[Genie orchestrator]
+  Genie <--> Gemini
+  Genie -->|Bearer| MCP[Streamable HTTP /mcp]
+  External[External assistant] -->|Bearer| MCP
+  MCP --> Services[Shared commerce services and guards]
+  Commerce --> Services
+  Services --> DB[(PostgreSQL)]
+  Genie --> Planner[Local meal optimizer]
+  Planner --> DB
+```
+
+## Data model
+
+- restaurants → dishes is one-to-many, using the original catalogue IDs.
+- users → cart_items is one-to-many. Each line points to a dish and carries a quantity. Profile and current spending limit belong to the user.
+- users → order_confirmations is one-to-many. A confirmation stores a snapshot hash, expiry, approval stage and consumption flag.
+- users → orders is one-to-many. An order references the final confirmation and snapshots its items, total, ETA and address.
+
+## Trade-offs
+
+Snapshots duplicate some catalogue data so historical prices survive menu edits. Row locks serialize checkout for a user but can delay concurrent edits. Calculating status on read avoids a background worker, at the cost of stale stored statuses between reads. Polling adds HTTP traffic. A durable conversation store would allow multiple workers and survive restarts.
