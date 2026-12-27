@@ -1,5 +1,15 @@
 # Twiggy Genie
 
+[Open Twiggy Genie](https://twiggy-genie-d3lb.onrender.com) · [API docs](https://twiggy-genie-d3lb.onrender.com/docs) · [Health](https://twiggy-genie-d3lb.onrender.com/health)
+
+**Streamable HTTP MCP** `https://twiggy-genie-d3lb.onrender.com/mcp`
+
+For evaluation, use the token command below. For the browser demo, create a new account and complete preferences. Try “Find spicy vegetarian food under ₹300 within 30 minutes”, select a dish, request a preview and confirm only after reviewing the total.
+
+### Deployment check
+
+The official Python MCP client discovered and exercised all eight tools against the public endpoint. Anonymous access returned 401. An invalid confirmation was rejected. A ₹272 simulated order was previewed, placed, tracked and cancelled. A separate Delhi Jain and gluten-free request returned recommendations and SSE tool events after the search change. These targeted checks do not replace a full evaluation rerun.
+
 Order food through an MCP client or the React web agent. This competition demo simulates delivery and collects no payment. The catalogue has 120 restaurants and 3,000 dishes across six cities.
 
 [Architecture and consent flow](ARCHITECTURE.md)
@@ -20,7 +30,7 @@ Use a database reachable from the container. Open http://localhost:10000 and che
 Set BASE to the public HTTPS origin for remote use. This endpoint issues a fresh test account on each call.
 
 ```sh
-BASE=http://localhost:10000
+BASE=https://twiggy-genie-d3lb.onrender.com
 TOKEN=$(curl -fsS "$BASE/api/eval/token" -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Pune","budget":500}' | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])')
 ```
