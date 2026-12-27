@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.DS_Store
+.pytest_cache/
+*.log
+
+# Evaluation outputs
+evals/smoke/
+evals/full/
+evals/local/
+
+# Credentials and database exports
+*.pem
+*.key
+*.p12
+*.dump
+*.sql
+
+# Development artifacts
+.coverage
+htmlcov/
+.vscode/
+.idea/
+*.tsbuildinfo
