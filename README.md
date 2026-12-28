@@ -75,3 +75,9 @@ Copy [backend/.env.example](backend/.env.example) to backend/.env, replace the e
 - Development: ChatGPT/Codex assisted with design, code generation, debugging, test scripts, evaluation review, deployment configuration and documentation. The developer ran local tests and configured cloud services.
 - Runtime: Gemini extracts constraints and proposes tool calls. Python handles cart validation, approval state and checkout. The meal planner uses a local optimization algorithm.
 - Review: AI-assisted inspection found missed catalogue matches. A targeted live check followed the search changes. The retrospective score is qualitative.
+
+## License
+
+The [MIT License](LICENSE) covers Rinkesh Abbad’s original source code in this repository. It excludes the [India AI Open dataset](data/twiggy_genie_v1/README.md), bundled images, third-party assets and dependencies. Check the competition provider’s terms before redistributing the dataset. Third-party materials retain their respective licenses.
+
+See the [food illustration notes](frontend/public/images/README.md), [asset manifest](frontend/public/images/ASSET_MANIFEST.json) and [attribution page](frontend/public/images/ATTRIBUTION.html) for image provenance.
